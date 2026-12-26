@@ -162,3 +162,50 @@ npm run dev
 ## 📄 الرخصة
 
 MIT
+## 📦 المكتبات المستعملة
+
+### Backend
+
+| المكتبة | الدور |
+|---------|-------|
+| django | إطار العمل الأساسي |
+| djangorestframework | بناء الـ API |
+| djangorestframework-simplejwt | المصادقة بـ JWT |
+| django-cors-headers | السماح للواجهة بالاتصال بالـ API |
+| django-environ | قراءة متغيرات البيئة |
+| django-filter | تصفية نتائج الطلبات |
+| celery[redis] | المهام الخلفية والمجدولة |
+| psycopg[binary] | الاتصال بـ PostgreSQL |
+
+```bash
+cd server
+uv add django djangorestframework djangorestframework-simplejwt django-cors-headers django-environ django-filter "celery[redis]" "psycopg[binary]"
+```
+
+### مكتبات اختيارية
+
+| المكتبة | الدور |
+|---------|-------|
+| pywebpush | إشعارات Web Push |
+| drf-spectacular | توثيق الـ API |
+| gunicorn | خادم الإنتاج |
+| pytest, pytest-django | الاختبارات |
+| ruff | فحص الكود وتنسيقه |
+
+```bash
+uv add pywebpush drf-spectacular gunicorn
+uv add --dev pytest pytest-django ruff
+```
+
+### Frontend
+
+| المكتبة | الدور |
+|---------|-------|
+| next | إطار الواجهة |
+| react, react-dom | بناء المكونات |
+| tailwindcss | التنسيق ودعم RTL |
+
+```bash
+cd client
+npm install
+```
