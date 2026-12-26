@@ -28,12 +28,19 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    #--------التطبيق---#
+
+    "apps.users",
+
+    #--------المكتبات----#
 
     "rest_framework",
     'rest_framework_simplejwt',
     "corsheaders",
     "django_filters",
 ]
+
+AUTH_USER_MODEL = "users.User"
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
