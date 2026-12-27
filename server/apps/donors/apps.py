@@ -2,4 +2,4 @@ from django.apps import AppConfig
 
 
 class DonorsConfig(AppConfig):
-    name = 'donors'
+    name = 'apps.donors'
