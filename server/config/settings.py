@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "django_filters",
     "django_rest_passwordreset",
     "corsheaders",
+    "axes",
     #--------التطبيق---#
     "apps.accounts",
 
@@ -44,6 +45,18 @@ INSTALLED_APPS = [
    
     
 ]
+
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=5)
+AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
+AXES_RESET_ON_SUCCESS = True
+AXES_RESET_COOL_OFF_ON_FAILURE_DURING_LOCKOUT = False
 
 AUTH_USER_MODEL = "accounts.User"
 
@@ -57,6 +70,16 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
+
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "20/minute",
+        "user": "100/minute",
+        "login": "5/minute",
+    },
 }
 
 
@@ -72,6 +95,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     "corsheaders.middleware.CorsMiddleware",
+    "axes.middleware.AxesMiddleware",
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -167,10 +191,13 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
         "OPTIONS": {
             "host": os.environ.get("EMAIL_HOST"),
-            "port": int(os.environ.get("EMAIL_PORT")),
+            "port": int(os.environ.get("EMAIL_PORT",1025)),
         },
     }
 }
+DJANGO_REST_PASSWORDRESET_NO_INFORMATION_LEAKAGE=True
 
 DEFAULT_FROM_EMAIL = "noreply@shiryan.local"
 CORS_ALLOWED_ORIGINS = ["http://localhost:3000"]
+
+FRONTEND_URL="http://localhost:3000"

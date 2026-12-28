@@ -37,11 +37,25 @@ class User(AbstractUser):
         USER = "user", "مستخدم"
         ADMIN = "admin", "مشرف"
 
+
+    class Status(models.TextChoices):
+        ACTIVE  = "active" , "مفعل"
+        PENDING = "pending", "قيد المرجعة"
+        BANNED  = "banned" , "محظور"
+
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     email = models.EmailField(unique=True, verbose_name="email")
     role = models.CharField(
         max_length=10, choices=Role.choices, default=Role.USER, verbose_name="roles"
     )
+    status = models.CharField(
+        max_length=10, choices=Status.choices, default=Status.ACTIVE, verbose_name="الحالة"
+    )
+
+    def save(self,*args,**kwargs):
+        self.is_active = self.status != self.Status.BANNED
+        super().save(*args,**kwargs)
 
     def __str__(self):
         return self.username
